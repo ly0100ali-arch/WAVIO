@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WAVIO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#172033;font-family:system-ui,Arial;display:grid;place-items:center;min-height:100vh;padding:20px}.card{width:min(100%,420px);background:white;border-radius:22px;padding:28px;box-shadow:0 12px 40px #182b4a18}h1{color:#2878f0;margin:0 0 8px;font-size:36px}p{color:#667085}input,button{width:100%;padding:14px;border-radius:12px;margin-top:12px;font:inherit}input{border:1px solid #d8deea}button{border:0;background:#2878f0;color:white;font-weight:700}button.secondary{background:#eaf1ff;color:#2468d6}#status{font-size:14px;min-height:24px}
+</style>
+</head>
+<body><main class="card"><h1>WAVIO</h1><p>مساحتك للتواصل والدردشة</p>
+<input id="email" type="email" placeholder="البريد الإلكتروني">
+<input id="password" type="password" placeholder="كلمة المرور">
+<button id="signup">إنشاء حساب</button><button class="secondary" id="login">تسجيل الدخول</button><button class="secondary" id="logout">تسجيل الخروج</button>
+<p id="status">ابدأ بإنشاء حساب أو تسجيل الدخول.</p></main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://txwrgnuvdnbcnnfxpayr.supabase.co','sb_publishable_3RayaOtfpzZm0wdT6BSR2g_bTJJ4sNh');
+const status=document.querySelector('#status');
+const email=()=>document.querySelector('#email').value.trim();
+const password=()=>document.querySelector('#password').value;
+document.querySelector('#signup').onclick=async()=>{const {error}=await supabase.auth.signUp({email:email(),password:password()});status.textContent=error?error.message:'تم إرسال طلب إنشاء الحساب. تحقق من بريدك الإلكتروني إذا طُلب ذلك.'};
+document.querySelector('#login').onclick=async()=>{const {error}=await supabase.auth.signInWithPassword({email:email(),password:password()});status.textContent=error?error.message:'تم تسجيل الدخول بنجاح.'};
+document.querySelector('#logout').onclick=async()=>{const {error}=await supabase.auth.signOut();status.textContent=error?error.message:'تم تسجيل الخروج.'};
+</script></body></html>
